@@ -17,9 +17,6 @@ import {
   X,
 } from "@/components/icons";
 import { useState } from "react";
-import { useProjectionSettings } from "@/context/projection-settings-context";
-import { usePortfolio } from "@/context/portfolio-context";
-import { calculateDashboardMetrics, formatCurrencyCompact } from "@/lib/calculations";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -38,14 +35,6 @@ export function Sidebar() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { data, isHydrated } = usePortfolio();
-  const { settings, isHydrated: settingsHydrated } = useProjectionSettings();
-
-  const fiTarget = data.profile.targetPassiveIncome;
-  const workOptionalAge =
-    isHydrated && settingsHydrated
-      ? calculateDashboardMetrics(data, settings).projectedWorkOptionalAge
-      : data.profile.targetWorkOptionalAge;
 
   const navContent = (
     <>
@@ -84,18 +73,6 @@ export function Sidebar() {
           );
         })}
       </nav>
-
-      {!collapsed && (
-        <div className="border-t border-border p-4">
-          <div className="rounded-lg bg-surface-elevated p-3 ring-1 ring-border">
-            <p className="text-xs font-medium text-muted">Target</p>
-            <p className="mt-1 text-sm font-semibold text-emerald-400">
-              {formatCurrencyCompact(fiTarget)} passive / yr
-            </p>
-            <p className="mt-0.5 text-xs text-muted">Work-optional by {workOptionalAge}</p>
-          </div>
-        </div>
-      )}
     </>
   );
 
